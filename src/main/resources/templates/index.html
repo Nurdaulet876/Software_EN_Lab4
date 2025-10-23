@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>All Requests</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <h2>All Applications</h2>
+
+  <table class="table table-striped align-middle">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>User</th>
+      <th>Course</th>
+      <th>Phone</th>
+      <th>Commentary</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${requests}">
+      <td th:text="${r.id}"></td>
+      <td th:text="${r.userName}"></td>
+      <td th:text="${r.courseName}"></td>
+      <td th:text="${r.phone}"></td>
+      <td th:text="${r.commentary}"></td>
+      <td>
+        <span th:if="${r.handled}" class="badge bg-success">Processed</span>
+        <span th:if="${!r.handled}" class="badge bg-warning text-dark">Pending</span>
+      </td>
+      <td>
+        <a class="btn btn-sm btn-primary" th:href="@{/requests/{id}(id=${r.id})}">Details</a>
+        <form th:action="@{/requests/{id}/delete(id=${r.id})}" method="post" style="display:inline;">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Delete permanently?')">Delete</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(requests)}">
+      <td colspan="7" class="text-center">No requests found</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

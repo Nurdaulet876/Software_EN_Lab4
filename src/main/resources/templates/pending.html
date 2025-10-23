@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><title>Pending Requests</title></head>
+<body>
+<div layout:fragment="content">
+  <h2>Pending Requests</h2>
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>User</th><th>Course</th><th>Phone</th><th>Actions</th></tr></thead>
+    <tbody>
+    <tr th:each="r : ${requests}">
+      <td th:text="${r.id}"></td>
+      <td th:text="${r.userName}"></td>
+      <td th:text="${r.courseName}"></td>
+      <td th:text="${r.phone}"></td>
+      <td><a th:href="@{/requests/{id}(id=${r.id})}" class="btn btn-sm btn-primary">View</a></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(requests)}"><td colspan="5" class="text-center">No pending requests</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
