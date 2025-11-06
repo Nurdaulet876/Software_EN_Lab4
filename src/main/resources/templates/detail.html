@@ -5,20 +5,31 @@
 <div layout:fragment="content">
   <h2>Request Details</h2>
   <div class="card p-3 col-md-6">
+
     <p><strong>User:</strong> <span th:text="${request.userName}"></span></p>
-    <p><strong>Course:</strong> <span th:text="${request.courseName}"></span></p>
+    <p><strong>Course:</strong> <span th:text="${request.course.name + ' (' + request.course.price + '₸)'}"></span></p>
     <p><strong>Phone:</strong> <span th:text="${request.phone}"></span></p>
     <p><strong>Commentary:</strong> <span th:text="${request.commentary}"></span></p>
 
+    <p><strong>Status:</strong>
+      <span th:if="${request.handled}" class="badge bg-success">Processed</span>
+      <span th:if="${!request.handled}" class="badge bg-warning text-dark">Pending</span>
+    </p>
+
     <div th:if="${!request.handled}">
-      <form th:action="@{/requests/{id}/process(id=${request.id})}" method="post">
-        <button class="btn btn-success">Process Request</button>
-      </form>
+      <a th:href="@{/requests/{id}/chooseOperators(id=${request.id})}" class="btn btn-success">Process Request</a>
     </div>
+
+    <div th:if="${request.handled}">
+      <a th:href="@{/requests/{id}/operators(id=${request.id})}" class="btn btn-info">View Assigned Operators</a>
+    </div>
+
     <form th:action="@{/requests/{id}/delete(id=${request.id})}" method="post" class="mt-2">
       <button class="btn btn-danger">Delete Application</button>
     </form>
-    <a th:href="@{/requests}" class="btn btn-secondary mt-2">Back</a>
+
+    <a th:href="@{/}" class="btn btn-secondary mt-2">Back</a>
+
   </div>
 </div>
 </body>

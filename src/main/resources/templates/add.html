@@ -4,25 +4,33 @@
 <body>
 <div layout:fragment="content">
   <h2>Add Request</h2>
-  <form th:action="@{/requests}" th:object="${applicationRequest}" method="post" class="col-md-6">
+  <form th:action="@{/requests/save}" th:object="${applicationRequest}" method="post" class="col-md-6">
+
     <div class="mb-3">
       <label>User Name</label>
       <input class="form-control" th:field="*{userName}" required/>
     </div>
+
     <div class="mb-3">
-      <label>Course Name</label>
-      <input class="form-control" th:field="*{courseName}" required/>
+      <label>Course</label>
+      <select class="form-control" th:field="*{course}">
+        <option value="" disabled selected>Select course</option>
+        <option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.name + ' (' + c.price + '₸)'}"></option>
+      </select>
     </div>
+
     <div class="mb-3">
       <label>Phone</label>
       <input class="form-control" th:field="*{phone}"/>
     </div>
+
     <div class="mb-3">
       <label>Commentary</label>
       <textarea class="form-control" th:field="*{commentary}" rows="3"></textarea>
     </div>
+
     <button class="btn btn-primary">Save</button>
-    <a th:href="@{/requests}" class="btn btn-secondary">Cancel</a>
+    <a th:href="@{/}" class="btn btn-secondary">Cancel</a>
   </form>
 </div>
 </body>

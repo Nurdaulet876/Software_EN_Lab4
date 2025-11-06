@@ -25,7 +25,7 @@
     <tr th:each="r : ${requests}">
       <td th:text="${r.id}"></td>
       <td th:text="${r.userName}"></td>
-      <td th:text="${r.courseName}"></td>
+      <td th:text="${r.course.name}"></td>
       <td th:text="${r.phone}"></td>
       <td th:text="${r.commentary}"></td>
       <td>
@@ -38,9 +38,6 @@
           <button class="btn btn-sm btn-danger" onclick="return confirm('Delete permanently?')">Delete</button>
         </form>
       </td>
-    </tr>
-    <tr th:if="${#lists.isEmpty(requests)}">
-      <td colspan="7" class="text-center">No requests found</td>
     </tr>
     </tbody>
   </table>

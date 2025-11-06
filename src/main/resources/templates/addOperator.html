@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><title>Add Operator</title></head>
+<body>
+<div layout:fragment="content">
+  <h2>Add Operator</h2>
+
+  <form th:action="@{/operators/save}" th:object="${operator}" method="post" class="col-md-6">
+
+    <div class="mb-3">
+      <label>Name</label>
+      <input class="form-control" th:field="*{name}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Surname</label>
+      <input class="form-control" th:field="*{surname}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Department</label>
+      <input class="form-control" th:field="*{department}" required>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <a th:href="@{/operators}" class="btn btn-secondary">Cancel</a>
+  </form>
+
+</div>
+</body>
+</html>

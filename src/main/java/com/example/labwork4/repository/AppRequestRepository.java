@@ -5,7 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface AppRequestRepository extends JpaRepository <ApplicationRequest, Long> {
+public interface AppRequestRepository extends JpaRepository<ApplicationRequest, Long> {
     List<ApplicationRequest> findByHandled(boolean handled);
-
 }

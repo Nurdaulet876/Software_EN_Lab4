@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><title>Assign Operators</title></head>
+<body>
+<div layout:fragment="content">
+  <h2>Assign Operators</h2>
+  <form th:action="@{/requests/{id}/assignOperators(id=${request.id})}" method="post">
+
+    <div class="mb-3">
+      <div th:each="o : ${operators}">
+        <label>
+          <input type="checkbox" name="operatorIds" th:value="${o.id}">
+          <span th:text="${o.name + ' ' + o.surname + ' / ' + o.department}"></span>
+        </label>
+        <br>
+      </div>
+    </div>
+
+    <button class="btn btn-success">Assign</button>
+    <a th:href="@{/requests/{id}(id=${request.id})}" class="btn btn-secondary">Back</a>
+
+  </form>
+</div>
+</body>
+</html>
